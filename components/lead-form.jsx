@@ -2,15 +2,16 @@
 
 import { useId, useRef, useState } from 'react';
 import { captureAttribution } from '../lib/attribution';
+import { buyerResources } from '../lib/buyer-resources';
 import { formOptions } from '../lib/form-options';
 import { recordLead } from './measurement';
 
-function TextField({ id, name, label, autoComplete, type = 'text', maxLength }) {
+function TextField({ id, name, label, autoComplete, type = 'text', maxLength, autoFocus }) {
   return (
     <label className="field" htmlFor={id}>
       <span>{label}*</span>
       <input id={id} name={name} type={type} autoComplete={autoComplete}
-        maxLength={maxLength} required />
+        maxLength={maxLength} autoFocus={autoFocus} required />
     </label>
   );
 }
@@ -27,8 +28,10 @@ function SelectField({ id, name, label }) {
   );
 }
 
-export function LeadForm() {
+export function LeadForm({ headingId, requestedResource }) {
   const id = useId();
+  const titleId = headingId ?? id + '-heading';
+  const Heading = requestedResource ? 'h1' : 'h2';
   const submissionId = useRef(null);
   const inFlight = useRef(false);
   const [state, setState] = useState({ status: 'idle' });
@@ -75,8 +78,10 @@ export function LeadForm() {
   return (
     <div className="lead-card">
       <p className="eyebrow form-eyebrow">Arbor Grove registration</p>
-      <h2 id={id + '-heading'}>Get plans & pricing</h2>
-      <p className="form-intro">Ask Team Arora for the latest price list and available lots.</p>
+      <Heading id={titleId}>{requestedResource ? 'Request ' + requestedResource.title : 'Get plans & pricing'}</Heading>
+      <p className="form-intro">{requestedResource
+        ? 'Share your contact details and Team Arora will follow up with the available information.'
+        : 'Ask Team Arora for the latest price list and available lots.'}</p>
       <div aria-live="polite" aria-atomic="true">
         {state.status === 'success' && <div className="form-success">
           <strong>Your request was received.</strong>
@@ -85,9 +90,9 @@ export function LeadForm() {
         </div>}
       </div>
       {state.status !== 'success' && (
-        <form action="/api/register" method="post" onSubmit={submit} aria-labelledby={id + '-heading'} aria-busy={state.status === 'pending'}>
+        <form action="/api/register" method="post" onSubmit={submit} aria-labelledby={titleId} aria-busy={state.status === 'pending'}>
           <div className="field-grid">
-            <TextField id={id + '-first'} name="firstName" label="First name" autoComplete="given-name" maxLength={80} />
+            <TextField id={id + '-first'} name="firstName" label="First name" autoComplete="given-name" maxLength={80} autoFocus={Boolean(requestedResource)} />
             <TextField id={id + '-last'} name="lastName" label="Last name" autoComplete="family-name" maxLength={80} />
             <TextField id={id + '-email'} name="email" label="Email" type="email" autoComplete="email" maxLength={254} />
             <TextField id={id + '-phone'} name="phone" label="Phone" type="tel" autoComplete="tel" maxLength={40} />
@@ -96,6 +101,17 @@ export function LeadForm() {
             <SelectField id={id + '-realtor'} name="isRealtor" label="Are you a realtor?" />
             <SelectField id={id + '-working'} name="workingWithRealtor" label="Working with a realtor?" />
           </div>
+          {requestedResource
+            ? <input name="requestedResource" type="hidden" value={requestedResource.id} />
+            : <noscript>
+                <label className="field form-resource" htmlFor={id + '-resource'}>
+                  <span>Buyer information</span>
+                  <select id={id + '-resource'} name="requestedResource" defaultValue="">
+                    <option value="">General enquiry</option>
+                    {buyerResources.map(resource => <option key={resource.id} value={resource.id}>{resource.title}</option>)}
+                  </select>
+                </label>
+              </noscript>}
           <div hidden aria-hidden="true">
             <label htmlFor={id + '-website'}>Website</label>
             <input id={id + '-website'} name="website" type="text" autoComplete="off" tabIndex={-1} />
@@ -106,7 +122,7 @@ export function LeadForm() {
           </div>
           <p className="form-error" role="alert">{state.status === 'error' ? state.message : ''}</p>
           <button className="button button-green form-submit" type="submit" disabled={state.status === 'pending'}>
-            {state.status === 'pending' ? 'Sending your request…' : 'Request plans & pricing'} <span aria-hidden="true">↗</span>
+            {state.status === 'pending' ? 'Sending your request…' : requestedResource ? 'Send my request' : 'Request plans & pricing'} <span aria-hidden="true">↗</span>
           </button>
           <p className="form-privacy">Withdraw consent anytime. <a href="/privacy">Privacy policy</a></p>
         </form>

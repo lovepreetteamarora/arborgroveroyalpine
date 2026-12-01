@@ -44,11 +44,11 @@ function googleStub({ confirmed = true, capture } = {}) {
       assert.ok(options.body.get('assertion'));
       return Response.json({ access_token: 'test-token', expires_in: 3600 });
     }
-    assert.match(url, /sheets\.googleapis\.com.*Sheet1.*:append\?valueInputOption=RAW/);
+    assert.match(decodeURIComponent(url), /sheets\.googleapis\.com.*'Sheet1'!A:AN:append\?valueInputOption=RAW/);
     const [values] = JSON.parse(options.body).values;
     assert.equal(values.length, LEAD_HEADERS.length);
     capture?.(Object.fromEntries(LEAD_HEADERS.map((name, index) => [name, values[index]])));
-    return Response.json({ updates: confirmed ? {updatedRows: 1, updatedRange: 'Sheet1!A2:AM2'} : {updatedRows: 0} });
+    return Response.json({ updates: confirmed ? {updatedRows: 1, updatedRange: 'Sheet1!A2:AN2'} : {updatedRows: 0} });
   };
 }
 
@@ -67,6 +67,7 @@ test('acceptance preserves the Navera row schema with Arbor Grove and real campa
       assert.equal(row['Page URL'], site + '/');
       assert.equal(row.Phone, valid.phone);
       assert.equal(row['Home Interest'], 'Both collections');
+      assert.equal(row['Additional Answers'], '');
       assert.ok(row['IP Hash'] && !JSON.stringify(row).includes('192.0.2.4'));
       assert.ok(!JSON.stringify(row).includes('private-test-id'));
     },
@@ -81,14 +82,32 @@ test('no acknowledgement, invalid consent and another origin cannot return accep
   const disallowedFetch = () => assert.fail('Invalid leads must never reach Google');
   assert.equal((await register(request({...valid, consent: false}), env, disallowedFetch)).status, 400);
   assert.equal((await register(request({...valid, website: 'bot'}), env, disallowedFetch)).status, 400);
+  assert.equal((await register(request({...valid, requestedResource: 'unknown'}, site), env, disallowedFetch)).status, 400);
   assert.equal((await register(request(valid, 'https://another.example'), env, disallowedFetch)).status, 403);
 });
 
-test('native form submission works and keeps SMS consent independent', async () => {
-  const response = await register(request({...valid, smsConsent: 'yes'}, site, true), env, googleStub({
+test('native form submission sends the selected resource and keeps SMS consent independent', async () => {
+  const response = await register(request({...valid, smsConsent: 'yes', requestedResource: 'site-plan'}, site, true), env, googleStub({
     capture(row) {
       assert.equal(row['Email Consent'], true);
       assert.equal(row['SMS Consent'], true);
+      assert.equal(row.Notes, '');
+      assert.deepEqual(JSON.parse(row['Additional Answers']), {
+        requestedResource: 'site-plan', requestedResourceTitle: 'Site Plan',
+      });
+    },
+  }));
+  assert.equal(response.leadAccepted, true);
+});
+
+test('buyer resource submissions use the server-defined title', async () => {
+  const response = await register(request({
+    ...valid, requestedResource: 'price-list', requestedResourceTitle: 'Ignored client title',
+  }), env, googleStub({
+    capture(row) {
+      assert.deepEqual(JSON.parse(row['Additional Answers']), {
+        requestedResource: 'price-list', requestedResourceTitle: 'Price List & Availability',
+      });
     },
   }));
   assert.equal(response.leadAccepted, true);

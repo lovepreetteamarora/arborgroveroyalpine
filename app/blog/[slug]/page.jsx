@@ -61,7 +61,7 @@ export default async function Article({ params }) {
             <p className="eyebrow">Arbor Grove, Brampton</p>
             <h2>Get plans & pricing.</h2>
             <p>Ask Team Arora about current pricing, deposits and available homes.</p>
-            <a className="button button-green" href="/#register">Request details <Arrow /></a>
+            <a className="button button-green" href="/#buyer-resources">Request buyer information <Arrow /></a>
             <h3>Read next</h3>
             {posts.filter(item => item.slug !== post.slug).map(item => <a key={item.slug} className="text-link" href={'/blog/' + item.slug}>{item.title} <Arrow diagonal={false} /></a>)}
           </aside>

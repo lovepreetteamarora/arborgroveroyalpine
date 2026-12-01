@@ -5,6 +5,7 @@ import { project, sources } from '../lib/project';
 const links = [
   ['Overview', '/#overview'],
   ['Floor plans', '/#floor-plans'],
+  ['Buyer info', '/#buyer-resources'],
   ['Location', '/#location'],
   ['Buyer guides', '/blog'],
 ];

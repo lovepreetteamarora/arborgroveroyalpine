@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { BuyerResources } from '../components/buyer-resources';
 import { LeadForm } from '../components/lead-form';
 import { Arrow, JsonLd } from '../components/site';
 import { PostCards } from '../components/post-cards';
@@ -7,7 +8,7 @@ import { collections, faqs, project, siteUrl, sources } from '../lib/project';
 import { posts } from '../lib/posts';
 
 const title = 'Arbor Grove Brampton | Freehold Townhomes by Royal Pine Homes';
-const description = 'Explore Arbor Grove freehold townhomes by Royal Pine Homes in Castlemore, Brampton. Compare nine floor plans, view the site plan and request current pricing.';
+const description = 'Compare nine Arbor Grove floor plans by Royal Pine Homes in Castlemore, Brampton. Request the current price list, Phase 1 site plan and deposit schedule.';
 export const metadata = pageMetadata({ title, description, path: '/' });
 
 function Collection({ collection }) {
@@ -84,6 +85,8 @@ export default function Home() {
           <a href={sources.builder} className="text-link">Royal Pine’s project page <Arrow /></a>
         </div>
       </section>
+
+      <BuyerResources />
 
       <section id="floor-plans" className="section collection-section">
         <div className="shell">

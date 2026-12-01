@@ -20,7 +20,7 @@ This command connects the local form to the real shared Leads sheet. The automat
 ## Production configuration
 
 - Set `SITE_URL` to the final HTTPS origin before building. The site uses it for canonicals, social cards, JSON-LD, form origin checking and the sitemap. Without it, page metadata asks crawlers not to index the preview.
-- Set the existing server-only `GOOGLE_SHEETS_ID`, `GOOGLE_SHEETS_TAB` (`Sheet1`), `GOOGLE_SERVICE_ACCOUNT_JSON` and `LEAD_IP_SALT` in the host’s environment. A mounted service account JSON can instead use `GOOGLE_APPLICATION_CREDENTIALS`. The form writes the same 39 columns as Navera, with Project set to `arbor-grove` and the site’s domain set on the server.
+- Set the existing server-only `GOOGLE_SHEETS_ID`, `GOOGLE_SHEETS_TAB` (`Sheet1`), `GOOGLE_SERVICE_ACCOUNT_JSON` and `LEAD_IP_SALT` in the host’s environment. A mounted service account JSON can instead use `GOOGLE_APPLICATION_CREDENTIALS`. Columns A:AM use the Navera layout, with Project set to `arbor-grove` and the site’s domain set on the server. AN (`Additional Answers`) stores the buyer information request as JSON with `requestedResource` and `requestedResourceTitle` for follow-up.
 - Preserve traffic source with `utm_source`, medium with `utm_medium`, and project campaign with `utm_campaign`. For Google Search campaigns, a final URL suffix can use `utm_source=google&utm_medium=paid_search&utm_campaign=arbor-grove&utm_content={creative}&utm_term={keyword}`. Keep Ads auto-tagging enabled when the account supports it. A bare Google click signal is classified as Google Ads with the network unspecified.
 - Set `GOOGLE_SITE_VERIFICATION` if you use Search Console’s HTML verification tag. Submit `/sitemap.xml` after the final host is reachable.
 
