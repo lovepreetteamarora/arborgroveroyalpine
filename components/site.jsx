@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { CookieSettings } from './measurement';
 import { HomeSectionLink } from './home-section-link';
+import { SiteNavigation } from './site-navigation';
 import { project, sources } from '../lib/project';
 
 const links = [
@@ -11,10 +12,11 @@ const links = [
   ['Buyer guides', '/blog'],
 ];
 
-export function Brand() {
+export function Brand({ inHeader = false }) {
   return <a className="brand" href="/" aria-label="Arbor Grove home">
     <Image className="brand-logo" src="/images/arbor-grove-logo.jpg" alt="Arbor Grove Townhomes in Brampton"
-      width={1908} height={1118} sizes="(max-width: 700px) 96px, 116px" />
+      width={1908} height={1118} sizes={inHeader ? '(max-width: 960px) 78px, 96px' : '116px'}
+      loading={inHeader ? 'eager' : 'lazy'} />
   </a>;
 }
 
@@ -22,11 +24,13 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Brand />
-        <nav aria-label="Main navigation">{links.map(([label, url]) => url.startsWith('/#')
-          ? <HomeSectionLink key={url} href={url}>{label}</HomeSectionLink>
-          : <a key={url} href={url}>{label}</a>)}</nav>
-        <HomeSectionLink href="/#register" className="button button-green header-cta">Get plans & pricing <Arrow /></HomeSectionLink>
+        <Brand inHeader />
+        <SiteNavigation links={links} />
+        <HomeSectionLink href="/#register" className="button button-green header-cta">
+          <span className="header-label-wide">Get plans & pricing</span>
+          <span className="header-label-narrow">Get pricing</span>
+          <Arrow />
+        </HomeSectionLink>
       </div>
     </header>
   );

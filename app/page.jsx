@@ -46,9 +46,12 @@ export default function Home() {
         { '@type': 'WebPage', '@id': siteUrl + '/#page', url: siteUrl + '/', name: title, description, isPartOf: { '@id': siteUrl + '/#website' }, about: { '@type': 'Place', name: project.name, address: { '@type': 'PostalAddress', addressLocality: 'Brampton', addressRegion: 'ON', addressCountry: 'CA' } }, primaryImageOfPage: { '@type': 'ImageObject', url: siteUrl + '/images/arbor-grove-social.jpg' } },
       ] }} />}
       <section className="hero" aria-labelledby="hero-title">
-        <Image className="hero-image" src="/images/hero.webp"
-          alt="Artist’s rendering of three-storey Arbor Grove townhomes with landscaped front gardens"
-          fill sizes="100vw" quality={82} loading="eager" fetchPriority="high" />
+        <div className="hero-visual">
+          <Image className="hero-image" src="/images/hero.webp"
+            alt="Artist’s rendering of three-storey Arbor Grove townhomes with landscaped front gardens"
+            fill sizes="100vw" quality={82} loading="eager" fetchPriority="high" />
+          <p className="hero-credit">Royal Pine Homes · Artist’s concept</p>
+        </div>
         <div className="shell hero-inner">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> Castlemore, Brampton</p>
@@ -62,7 +65,6 @@ export default function Home() {
           </div>
           <div id="register" className="hero-form"><LeadForm /></div>
         </div>
-        <p className="hero-credit">Royal Pine Homes · Artist’s concept</p>
       </section>
 
       <section className="facts" aria-label="Arbor Grove at a glance">
