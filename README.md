@@ -38,6 +38,8 @@ The Zapier run and Follow Up Boss contact and activity are separate verification
 
 Royal Pine Homes’ Arbor Grove project page, November 2026 Phase 1 site plan, and two collection PDFs support the project and model details. Local WebP photographs are optimized derivatives of the Royal Pine broker portal’s public architectural renderings and key map. The displayed historical price cites the separate November 24 pricing reference and links the reader to request a current lot-specific quote. The blog links its builder and City of Brampton source materials.
 
+The header and footer use [Royal Pine’s original Arbor Grove logo](https://royalpinehomes.com/images/logos/arbor-grove.jpg). The primary green, hover green and pale green come from [the builder’s Arbor Grove registration page](https://royalpinehomes.com/register-arbor-grove.html). The favicon uses the symbol from the supplied Arbor Grove key map.
+
 ```sh
 npm test
 npm run build

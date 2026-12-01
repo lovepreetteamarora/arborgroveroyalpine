@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { CookieSettings } from './measurement';
 import { HomeSectionLink } from './home-section-link';
 import { project, sources } from '../lib/project';
@@ -12,8 +13,8 @@ const links = [
 
 export function Brand() {
   return <a className="brand" href="/" aria-label="Arbor Grove home">
-    <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-    <span><strong>Arbor Grove</strong><small>Brampton townhomes</small></span>
+    <Image className="brand-logo" src="/images/arbor-grove-logo.jpg" alt="Arbor Grove Townhomes in Brampton"
+      width={1908} height={1118} sizes="(max-width: 700px) 96px, 116px" />
   </a>;
 }
 
